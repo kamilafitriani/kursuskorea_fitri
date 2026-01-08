@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursus Bahasa Korea - Bersama Fitri</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0a1929;
+            color: #e8f1f5;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #64b5f6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .hero {
+            background: #e8f1f5;
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            color: #0a1929;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #1e3a5f;
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .promo-icon {
+            font-size: 2rem;
+        }
+
+        .promo-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-content p {
+            margin: 0.3rem 0;
+            font-size: 1rem;
+        }
+
+        .promo-price {
+            font-size: 1.2rem !important;
+            margin-top: 0.5rem !important;
+        }
+
+        .promo-price strong {
+            color: #ffeb3b;
+            font-size: 1.4rem;
+        }
+
+        .promo-section {
+            background: #e8f1f5;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .promo-section h2 {
+            color: #0a1929;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .promo-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .promo-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .promo-card.highlight {
+            border-color: #ff6b6b;
+            transform: scale(1.05);
+        }
+
+        .promo-badge {
+            background: #42a5f5;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .promo-badge.best {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            animation: glow 1.5s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
+        }
+
+        .promo-card h3 {
+            color: #0a1929;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-desc {
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .promo-pricing {
+            margin: 1.5rem 0;
+        }
+
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .new-price {
+            color: #ff6b6b;
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .new-price-free {
+            color: #4caf50;
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .promo-period {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .promo-note {
+            text-align: center;
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: #bbdefb;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #0a1929;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: #1e3a5f;
+        }
+
+        .contact-section {
+            background: #0a1929;
+            color: #e8f1f5;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #42a5f5;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background: #1e88e5;
+            transform: scale(1.05);
+        }
+
+        .registration-section {
+            background: #e8f1f5;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .registration-section h2 {
+            color: #0a1929;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .registration-section > p {
+            text-align: center;
+            color: #1e3a5f;
+        }
+
+        .registration-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #0a1929;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #64b5f6;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e88e5;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #42a5f5;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-submit:hover {
+            background: #1e88e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+
+        .korean-flag {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #e8f1f5;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .registration-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .promo-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .promo-content h3 {
+                font-size: 1.2rem;
+            }
+
+            .promo-card.highlight {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🇰🇷 Kursus Bahasa Korea</h1>
+        <p>Belajar Bahasa Korea Bersama Fitri</p>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <div class="korean-flag">안녕하세요</div>
+            <h2>Wujudkan Impianmu Belajar Bahasa Korea!</h2>
+            <p>Belajar bahasa Korea dengan mudah, menyenangkan, dan efektif bersama pengajar berpengalaman</p>
+            <div class="promo-banner">
+                <span class="promo-icon">🎉</span>
+                <div class="promo-content">
+                    <h3>PROMO SPESIAL!</h3>
+                    <p>Diskon 30% untuk 10 pendaftar pertama bulan ini!</p>
+                    <p class="promo-price">Dari Rp 500.000 jadi <strong>Rp 350.000</strong>/bulan</p>
+                </div>
+                <span class="promo-icon">🎉</span>
+            </div>
+        </div>
+
+        <div class="promo-section">
+            <h2>🔥 Penawaran Terbatas!</h2>
+            <div class="promo-cards">
+                <div class="promo-card">
+                    <div class="promo-badge">HEMAT 30%</div>
+                    <h3>Paket Early Bird</h3>
+                    <p class="promo-desc">Khusus 10 pendaftar pertama</p>
+                    <div class="promo-pricing">
+                        <span class="old-price">Rp 500.000</span>
+                        <span class="new-price">Rp 350.000</span>
+                    </div>
+                    <p class="promo-period">Per bulan (8 pertemuan)</p>
+                </div>
+
+                <div class="promo-card highlight">
+                    <div class="promo-badge best">TERLARIS</div>
+                    <h3>Paket 3 Bulan</h3>
+                    <p class="promo-desc">Hemat Rp 600.000!</p>
+                    <div class="promo-pricing">
+                        <span class="old-price">Rp 1.500.000</span>
+                        <span class="new-price">Rp 900.000</span>
+                    </div>
+                    <p class="promo-period">Bonus materi digital + sertifikat</p>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-badge">GRATIS TRIAL</div>
+                    <h3>Coba Dulu!</h3>
+                    <p class="promo-desc">Sesi percobaan gratis</p>
+                    <div class="promo-pricing">
+                        <span class="new-price-free">Rp 0</span>
+                    </div>
+                    <p class="promo-period">1 pertemuan (90 menit)</p>
+                </div>
+            </div>
+            <p class="promo-note">⏰ Promo berlaku hingga akhir Januari 2026 atau kuota terpenuhi!</p>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>📚 Materi Lengkap</h3>
+                <p>Dari tingkat pemula hingga mahir dengan kurikulum terstruktur yang mudah dipahami</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>👩‍🏫 Pengajar Berpengalaman</h3>
+                <p>Dibimbing langsung oleh Fitri yang sudah berpengalaman mengajar bahasa Korea</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>⏰ Waktu Fleksibel</h3>
+                <p>Jadwal kursus yang bisa disesuaikan dengan aktivitas kamu</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>💬 Praktik Langsung</h3>
+                <p>Fokus pada percakapan sehari-hari untuk kemampuan berbahasa yang praktis</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📝 Persiapan Tes TOPIK</h3>
+                <p>Materi khusus untuk persiapan ujian sertifikasi bahasa Korea</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🎯 Pembelajaran Personal</h3>
+                <p>Metode belajar yang disesuaikan dengan kebutuhan dan kecepatan belajar kamu</p>
+            </div>
+        </div>
+
+        <div class="registration-section">
+            <h2>📝 Form Pendaftaran Kursus</h2>
+            <p style="margin-bottom: 2rem;">Daftar sekarang dan mulai perjalanan belajar bahasa Korea Anda!</p>
+            
+            <form class="registration-form" id="registrationForm">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap *</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="nohp">No. HP / WhatsApp *</label>
+                    <input type="tel" id="nohp" name="nohp" required placeholder="08xxxxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tingkat">Tingkat Kursus *</label>
+                    <select id="tingkat" name="tingkat" required>
+                        <option value="">-- Pilih Tingkat --</option>
+                        <option value="Pemula">Pemula (Basic)</option>
+                        <option value="Menengah">Menengah (Intermediate)</option>
+                        <option value="Lanjutan">Lanjutan (Advanced)</option>
+                        <option value="TOPIK">Persiapan TOPIK</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="jadwal">Jadwal Pilihan</label>
+                    <select id="jadwal" name="jadwal">
+                        <option value="">-- Pilih Jadwal --</option>
+                        <option value="Senin-Rabu">Senin & Rabu</option>
+                        <option value="Selasa-Kamis">Selasa & Kamis</option>
+                        <option value="Sabtu">Sabtu</option>
+                        <option value="Minggu">Minggu</option>
+                        <option value="Fleksibel">Fleksibel (konsultasi)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pesan">Pesan / Pertanyaan (Opsional)</label>
+                    <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan atau pertanyaan Anda di sini..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit">✅ Kirim Pendaftaran</button>
+            </form>
+        </div>
+
+        <div class="contact-section">
+            <h2>💬 Hubungi Kami</h2>
+            <p>Punya pertanyaan? Hubungi kami langsung untuk informasi lebih lanjut!</p>
+            <div class="contact-info">
+                <p style="font-size: 1.3rem; margin: 1rem 0;">📱 <strong>081271526276</strong></p>
+                <p>Fitri - Pengajar Bahasa Korea</p>
+            </div>
+            <a href="https://wa.me/6281271526276" class="btn">💬 Chat WhatsApp</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Kursus Bahasa Korea - Fitri. Semua Hak Dilindungi.</p>
+        <p style="margin-top: 0.5rem;">화이팅! (Hwaiting!)</p>
+        <p style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8;">Dibuat untuk Tugas Aplikasi Komputer</p>
+    </footer>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const nohp = document.getElementById('nohp').value;
+            const tingkat = document.getElementById('tingkat').value;
+            const jadwal = document.getElementById('jadwal').value;
+            const pesan = document.getElementById('pesan').value;
+            
+            const message = `*PENDAFTARAN KURSUS BAHASA KOREA*%0A%0A` +
+                          `Nama: ${nama}%0A` +
+                          `Email: ${email}%0A` +
+                          `No HP: ${nohp}%0A` +
+                          `Tingkat: ${tingkat}%0A` +
+                          `Jadwal: ${jadwal || 'Belum dipilih'}%0A` +
+                          `Pesan: ${pesan || '-'}%0A%0A` +
+                          `Terima kasih telah mendaftar! 🇰🇷`;
+            
+            const waLink = `https://wa.me/6281271526276?text=${message}`;
+            window.open(waLink, '_blank');
+        });
+    </script>
+</body>
+</html>
